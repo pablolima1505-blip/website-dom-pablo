@@ -23,6 +23,23 @@ function cleanParams(p: unknown): Record<string, string> | undefined {
   return Object.keys(out).length ? out : undefined;
 }
 
+/** fbp, fbc e fbclid válidos que o navegador mandou (para o app guardar e usar no Schedule). */
+export function metaIdsOf(data: Record<string, unknown>) {
+  const out: { fbp?: string; fbc?: string; fbclid?: string; url?: string } = {};
+  if (typeof data.fbp === "string" && FB_COOKIE.test(data.fbp)) out.fbp = data.fbp.slice(0, 200);
+  if (typeof data.fbc === "string" && FB_COOKIE.test(data.fbc)) out.fbc = data.fbc.slice(0, 600);
+  if (typeof data.url === "string" && /^https?:\/\//.test(data.url)) {
+    out.url = data.url.slice(0, 500);
+    try {
+      const id = new URL(data.url).searchParams.get("fbclid");
+      if (id && /^[A-Za-z0-9_.-]{1,500}$/.test(id)) out.fbclid = id;
+    } catch {
+      /* endereço inválido */
+    }
+  }
+  return out;
+}
+
 /** Monta os eventos para a Meta a partir do que o navegador mandou. Ignora qualquer coisa fora do combinado. */
 export function buildEvents(data: Record<string, unknown>, ip: string | null, ua: string, now = Date.now()) {
   const list = Array.isArray(data.meta) ? (data.meta as Incoming[]).slice(0, 3) : [];
