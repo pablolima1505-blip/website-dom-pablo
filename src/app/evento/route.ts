@@ -41,7 +41,7 @@ export async function POST(req: Request) {
   if (/bot|crawl|spider|facebookexternalhit|headless/i.test(String(body.ua))) return new Response(null, { status: 204 });
 
   const ip = h.get("x-forwarded-for")?.split(",")[0].trim() || null;
-  const meta = await sendToMeta(data, ip, String(body.ua));
+  const meta = await sendToMeta(data, ip, String(body.ua), h.get("x-vercel-ip-country"));
   if (data.kind === "pageview") return new Response(null, { status: 204 }); // PageView é só da Meta; o app conta pela visita
   if (meta) body.meta = meta; // o app mostra quantos contatos foram para a Meta (aceito / erro / sem aceite / teste)
   // Contato (Agendar/WhatsApp) de quem aceitou cookies: o app guarda os identificadores da Meta por 14 dias para mandar o

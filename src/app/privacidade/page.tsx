@@ -15,7 +15,8 @@ export default function PrivacidadePage() {
         <p>
           Este site usa cookies de medição (Google Analytics 4 e Meta Pixel) somente depois que você aceita no aviso de cookies. Sem o seu
           aceite, nenhuma dessas ferramentas é carregada. Com o aceite, também avisamos a Meta pelo nosso servidor (API de Conversões)
-          quando você abre uma página ou toca em Agendar ou WhatsApp, junto com o endereço IP e o navegador usados naquele momento, para
+          quando você abre uma página ou toca em Agendar ou WhatsApp, junto com o endereço IP, o navegador, o país e um código da visita
+          (codificado) usados naquele momento, para
           medir os anúncios. O site não envia seu nome, telefone ou e-mail.
         </p>
         <p>
